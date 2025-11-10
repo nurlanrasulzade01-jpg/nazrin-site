@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Səni sevirəm, Nəzrin 💖</title>
+  <style>
+
+    /* 💞 Şifrə ilə giriş paneli */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #ffb6c1, #ffd1dc, #ffe4ec);
+  background-size: 300% 300%;
+  animation: bgMove 6s ease-in-out infinite;
+  z-index: 5000;
+}
+
+@keyframes bgMove {
+  0%, 100% { background-position: left top; }
+  50% { background-position: right bottom; }
+}
+
+.lock-box {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(255, 77, 109, 0.4);
+  padding: 40px;
+  text-align: center;
+  animation: fadeIn 1.2s ease forwards;
+  transform: scale(0.9);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lock-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #c00055;
+  text-shadow: 0 0 8px rgba(255, 0, 100, 0.3);
+}
+
+.lock-box p {
+  color: #5a0044;
+  margin: 10px 0;
+}
+
+.lock-box input {
+  padding: 10px 15px;
+  border: 2px solid #ffc0cb;
+  border-radius: 12px;
+  outline: none;
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.lock-box input:focus {
+  box-shadow: 0 0 12px #ff8fab;
+}
+
+.lock-box button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #ff4d6d, #ff8fab, #ffb3c6);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.lock-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 120, 150, 0.9);
+}
+
+.lock-box #errorMsg {
+  color: #c00055;
+  margin-top: 10px;
+  font-weight: bold;
+  min-height: 22px;
+}
+
+    :root{ --bg:#ffc0cb; --card:#fff0f5; --muted:#8e8ea0; --text:#4a0033; --accent:#ff4d6d; --accent-2:#ff8fab; --ring:0 0 0 2px rgba(255,77,109,.35);} 
+    *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+    html,body{height:100%; margin:0;}
+    body{font-family:ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; color:var(--text); background:var(--bg); overflow-x:hidden;}
+
+    /* Uçan ürəklər fonu */
+    .heart{position:fixed; bottom:-10px; font-size:24px; color:#ff2e63; animation:floatUp 10s linear infinite; opacity:.85; z-index:0}
+    @keyframes floatUp{0%{transform:translateY(0) scale(1) rotate(0); opacity:1}100%{transform:translateY(-110vh) scale(1.5) rotate(720deg); opacity:0}}
+
+    header{position:sticky; top:0; z-index:10; backdrop-filter:saturate(180%) blur(10px); background:linear-gradient(180deg, rgba(255,192,203,.9), rgba(255,192,203,.55)); border-bottom:1px solid rgba(255,255,255,.3)}
+    .container{max-width:1300px; margin:auto; padding:16px}
+    .title{display:flex; align-items:center; gap:12px; font-weight:800; font-size:clamp(22px,4vw,34px)}
+    .pulse{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(255,77,109,.7); animation:pulse 2s infinite}
+    @keyframes pulse{to{box-shadow:0 0 0 24px rgba(255,77,109,0)}}
+    .title-box{background:#fff0f5; padding:8px 14px; border-radius:12px; box-shadow:0 0 12px rgba(255,255,255,.8)}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    nav a{padding:8px 12px; border:1px solid rgba(255,255,255,.3); border-radius:999px; color:var(--text); text-decoration:none; font-weight:600; opacity:.9; background:rgba(255,255,255,.6); transition:background .2s, transform .2s}
+    nav a:hover{background:rgba(255,255,255,.95); box-shadow:var(--ring); transform:scale(1.05)}
+
+    main{padding:26px 16px 80px; position:relative; z-index:1}
+    section{max-width:1400px; margin:26px auto; background:var(--card); border:1px solid rgba(255,255,255,.35); border-radius:20px; padding:20px; box-shadow:0 15px 60px rgba(0,0,0,.15); opacity:0; transform:scale(.98); transition:opacity .4s ease, transform .4s ease; display:none}
+    section.active{opacity:1; transform:scale(1); display:block}
+    section h2{margin:0 0 10px; font-size:clamp(18px,3vw,24px)}
+    .sub{color:var(--muted); font-size:14px}
+
+    /* Parıltılı düymələr */
+    .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0}
+    .btn,.btn-accent{cursor:pointer; padding:10px 18px; border-radius:12px; font-weight:700; border:none; position:relative; color:#fff; text-shadow:0 0 5px rgba(255,255,255,.7); animation:shine 3s infinite alternate; transition:transform .2s}
+    .btn:hover,.btn-accent:hover{transform:scale(1.05)}
+    .btn-accent{background:linear-gradient(45deg,#ff4d6d,#ff8fab,#ffb3c6); box-shadow:0 0 10px rgba(255,77,109,.6),0 0 20px rgba(255,192,203,.6)}
+    .btn{background:linear-gradient(45deg,#ffa6c9,#ffbcd1,#ffd3dc); box-shadow:0 0 10px rgba(255,200,220,.5),0 0 20px rgba(255,240,240,.5); color:#4a0033}
+    @keyframes shine{0%{box-shadow:0 0 10px rgba(255,200,220,.5),0 0 20px rgba(255,240,240,.5)}100%{box-shadow:0 0 20px rgba(255,150,180,.8),0 0 40px rgba(255,100,150,.7)}}
+
+    /* Qalereya – ekranda dəqiq 10 şəkil (bir sıra), scroll-bar ilə sürüşdür */
+.gallery-wrap{position:relative}
+
+/* ↓↓ Bu sətirləri belə dəyiş */
+.track{
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;          /* ← Sürüşmə üçün bu lazım */
+  scroll-behavior: smooth;   /* ← Yumşaq keçid */
+  white-space: nowrap;
+}
+
+/* ↓ Aşağıdakılar eynidir, toxunma */
+.thumb{
+  flex: 0 0 calc(10% - 9px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,.4);
+}
+.thumb img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; place-items:center; z-index:1000; user-select:none; -webkit-user-drag:none; outline:none}
+    .lightbox.open{display:grid}
+    .arrow-btn{position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.75); border:none; border-radius:50%; width:50px; height:50px; cursor:pointer; font-size:24px; color:#ff2e63}
+    .arrow-left{left:20px} .arrow-right{right:20px}
+    .lightbox img{max-width:95vw; max-height:90vh; border-radius:16px; box-shadow:0 20px 80px rgba(0,0,0,.6)}
+
+    footer{opacity:.7; text-align:center; padding:40px 0}
+  </style>
+</head>
+<body>
+
+    <div id="lockScreen" class="lock-screen">
+  <div class="lock-box">
+    <h2>💖 Nəzrin Saytı 💖</h2>
+    <p>Sevgimizi qoruyan sehrli qapı 🔐</p>
+    <input type="password" id="sitePassword" placeholder="Şifrəni yaz 💌">
+    <button onclick="checkPassword()">✨ Giriş ✨</button>
+    <p id="errorMsg"></p>
+  </div>
+</div>
+
+  <div id="heartContainer"></div>
+  <header>
+    <div class="container">
+      <div class="title"><span class="pulse"></span><span class="title-box">Səni sevirəm, Nəzrin 💖</span></div>
+      <nav>
+        <a href="#galereya" data-target="galereya">📸 Şəkillər</a>
+        <a href="#musqi" data-target="musqi">🎵 Musiqi</a>
+        <a href="#notlar" data-target="notlar">💌 Notlar</a>
+        <a href="#gunler" data-target="gunler">⏳ Gün sayacı</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Şəkillər -->
+    <section id="galereya" class="active">
+      <h2>📸 Şəkil qalereyası</h2>
+      <p class="sub">+ ilə **istədiyin qədər** şəkil əlavə et. Şəkillər **IndexedDB**-də saxlanılır (QuotaExceededError olmur). Ekranda **dəqiq 10 şəkil** görünür; oxlarla digərlərinə bax.</p>
+      <div class="controls">
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none" />
+        <button class="btn-accent" id="addPhotos">📸 Şəkil əlavə et 💖</button>
+        <button class="btn" id="clearPhotos">🗑️ Hamısını sil</button>
+        <span id="info" class="sub"></span>
+      </div>
+      <div class="gallery-wrap">
+        <button class="g-nav g-left" id="prevThumb">⭠</button>
+        <div class="track" id="gallery"></div>
+        <button class="g-nav g-right" id="nextThumb">⭢</button>
+      </div>
+    </section>
+
+    <!-- Musiqi -->
+    <section id="musqi">
+      <h2>🎵 Musiqi pleyeri</h2>
+      <p class="sub">MP3 fayllarını əlavə et, siyahıya düşsün və dinlə.</p>
+      <div class="controls">
+        <input type="file" id="audioInput" accept="audio/mpeg" multiple style="display:none" />
+        <button class="btn-accent" id="addTracks">+ MP3 əlavə et</button>
+      </div>
+      <audio id="player" controls style="width:100%; margin-top:12px; border-radius:12px"></audio>
+      <div id="trackList" class="sub" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Notlar -->
+    <section id="notlar">
+      <h2>💌 Notlar</h2>
+      <div class="controls"><button class="btn-accent" id="addNote">+ Not əlavə et</button></div>
+      <div id="notes"></div>
+    </section>
+
+    <!-- Gün sayacı -->
+    <section id="gunler">
+      <h2>⏳ Bizim günlərimiz</h2>
+      <p class="sub">19.10.2025 tarixindən keçən günlər:</p>
+      <div id="daysWrap"></div>
+    </section>
+
+    <footer><small>Hər açanda səni daha çox sevirəm 💖</small></footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="arrow-btn arrow-left" id="prevImg">⭠</button>
+    <img alt="" id="lightboxImg" />
+    <button class="arrow-btn arrow-right" id="nextImg">⭢</button>
+  </div>
+
+  <script>
+    const correctPassword = "nazrin2025"; // istədiyin şifrəni yaz buraya
+
+function checkPassword() {
+  const input = document.getElementById('sitePassword').value.trim();
+  const lockScreen = document.getElementById('lockScreen');
+  const errorMsg = document.getElementById('errorMsg');
+
+  if (input === correctPassword) {
+    lockScreen.style.animation = 'fadeOut 1s forwards';
+    setTimeout(() => lockScreen.remove(), 1000);
+  } else {
+    errorMsg.textContent = '💔 Yanlış şifrə, bir daha cəhd et 💔';
+    document.getElementById('sitePassword').value = '';
+  }
+}
+
+const fadeOutStyle = document.createElement('style');
+fadeOutStyle.innerHTML = `
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}`;
+document.head.appendChild(fadeOutStyle);
+
+    // === Uçan ürəklər ===
+    const heartContainer=document.getElementById('heartContainer');
+    function createHeart(){const h=document.createElement('div');h.className='heart';h.textContent='💖';h.style.left=Math.random()*100+'vw';h.style.animationDuration=5+Math.random()*5+'s';h.style.fontSize=16+Math.random()*24+'px';heartContainer.appendChild(h);setTimeout(()=>h.remove(),10000)}
+    setInterval(createHeart,300);
+
+    // === Naviqasiya ===
+    const sections=document.querySelectorAll('main section');
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.target;sections.forEach(s=>s.classList.toggle('active',s.id===id));}));
+
+    // === IndexedDB yardımçıları ===
+    const DB_NAME='nazrinSiteDB'; const DB_VERSION=1; let db;
+    function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=e=>{const d=e.target.result; if(!d.objectStoreNames.contains('images')) d.createObjectStore('images',{keyPath:'id',autoIncrement:true}); if(!d.objectStoreNames.contains('tracks')) d.createObjectStore('tracks',{keyPath:'id',autoIncrement:true});}; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);});}
+    const tx=(store,mode='readonly')=>db.transaction(store,mode).objectStore(store);
+    const idbAdd=(s,v)=>new Promise((res,rej)=>{const r=tx(s,'readwrite').add(v); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error)});
+    const idbAll=s=>new Promise((res,rej)=>{const r=tx(s).getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error)});
+    const idbDelete=(s,k)=>new Promise((res,rej)=>{const r=tx(s,'readwrite').delete(k); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error)});
+    const idbClear=async s=>{const rows=await idbAll(s); for(const r of rows) await idbDelete(s,r.id)};
+
+    // === Qalereya (1 sırada 10 şəkil) ===
+    const gallery=document.getElementById('gallery');
+    const photoInput=document.getElementById('photoInput');
+    const addPhotos=document.getElementById('addPhotos');
+    const clearPhotos=document.getElementById('clearPhotos');
+    const info=document.getElementById('info');
+    let imagesCache=[]; let currentIndex=0; let scrollIndex=0; // thumb sıraları
+
+    const urlOf=blob=>URL.createObjectURL(blob);
+
+    async function loadImages(){const rows=await idbAll('images'); imagesCache=rows.map(r=>({id:r.id,name:r.name,type:r.type,url:urlOf(r.blob)})); if(info) info.textContent=`${imagesCache.length} şəkil`}
+
+    function renderThumbs(){
+      gallery.innerHTML='';
+      if(imagesCache.length===0){gallery.innerHTML='<div class="sub">Hələ şəkil yoxdur.</div>';return}
+      imagesCache.forEach((im,i)=>{const t=document.createElement('div'); t.className='thumb'; const img=document.createElement('img'); img.src=im.url; img.alt=im.name||('Şəkil '+(i+1)); img.addEventListener('click',()=>openLightbox(i)); const del=document.createElement('button'); del.textContent='🗑️'; del.className='btn'; del.style.position='absolute'; del.style.bottom='6px'; del.style.right='6px'; del.onclick=async(e)=>{e.stopPropagation(); await idbDelete('images',im.id); await refreshGallery();}; t.style.position='relative'; t.append(img,del); gallery.appendChild(t);});
+      // scrollIndex qorunur; 10-luq addımlarla sürüşdür
+      scrollToIndex(scrollIndex);
+    }
+
+    function scrollToIndex(idx){const cardWidth=gallery.clientWidth/10; gallery.scrollTo({left:idx*cardWidth,behavior:'smooth'});}
+    document.getElementById('prevThumb').onclick=()=>{scrollIndex=Math.max(0,scrollIndex-10); scrollToIndex(scrollIndex)}
+    document.getElementById('nextThumb').onclick=()=>{scrollIndex=Math.min(Math.max(0,imagesCache.length-10),scrollIndex+10); scrollToIndex(scrollIndex)}
+
+    addPhotos.onclick=()=>photoInput.click();
+    photoInput.onchange=async e=>{const files=[...e.target.files]; for(const f of files){const buf=await f.arrayBuffer(); await idbAdd('images',{name:f.name,type:f.type,blob:new Blob([buf],{type:f.type})});} e.target.value=''; await refreshGallery();}
+    clearPhotos.onclick=async()=>{if(confirm('Bütün şəkillər silinsin?')){await idbClear('images'); await refreshGallery();}}
+
+    async function refreshGallery(){await loadImages(); renderThumbs();}
+
+    // === Lightbox (+ klaviatura) ===
+    const lightbox=document.getElementById('lightbox');
+    const lightboxImg=document.getElementById('lightboxImg');
+    const prevBtn=document.getElementById('prevImg');
+    const nextBtn=document.getElementById('nextImg');
+    function openLightbox(i){currentIndex=i; lightboxImg.src=imagesCache[i].url; lightbox.classList.add('open')}
+    function showNext(){if(!imagesCache.length) return; currentIndex=(currentIndex+1)%imagesCache.length; lightboxImg.src=imagesCache[currentIndex].url}
+    function showPrev(){if(!imagesCache.length) return; currentIndex=(currentIndex-1+imagesCache.length)%imagesCache.length; lightboxImg.src=imagesCache[currentIndex].url}
+    nextBtn.onclick=showNext; prevBtn.onclick=showPrev; lightbox.onclick=e=>{if(e.target===lightbox) lightbox.classList.remove('open')}
+    document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open')) return; if(e.key==='ArrowRight') showNext(); if(e.key==='ArrowLeft') showPrev(); if(e.key==='Escape') lightbox.classList.remove('open')});
+
+    // === Musiqi (IndexedDB) ===
+    const player=document.getElementById('player');
+    const audioInput=document.getElementById('audioInput');
+    const addTracks=document.getElementById('addTracks');
+    const trackList=document.getElementById('trackList');
+    let tracks=[];
+    async function loadTracks(){tracks=await idbAll('tracks');}
+    function renderTracks(){trackList.innerHTML=''; if(!tracks.length){trackList.textContent='Hələ mahnı yoxdur.'; return} tracks.forEach((t,i)=>{const url=urlOf(t.blob); const a=document.createElement('a'); a.href='#'; a.textContent=`▶ ${t.name}`; a.onclick=(e)=>{e.preventDefault(); player.src=url; player.play();}; const del=document.createElement('button'); del.className='btn'; del.textContent='Sil'; del.style.marginLeft='8px'; del.onclick=async()=>{await idbDelete('tracks',t.id); await initTracks();}; const row=document.createElement('div'); row.style.margin='4px 0'; row.append(a,del); trackList.append(row);});}
+    addTracks.onclick=()=>audioInput.click();
+    audioInput.onchange=async e=>{for(const f of [...e.target.files]){const buf=await f.arrayBuffer(); await idbAdd('tracks',{name:f.name,type:f.type,blob:new Blob([buf],{type:f.type})});} e.target.value=''; await initTracks();}
+    async function initTracks(){await loadTracks(); renderTracks();}
+
+    // === Notlar (kiçik mətnlər üçün localStorage uyğundur) ===
+    const notesEl=document.getElementById('notes');
+    const addNote=document.getElementById('addNote');
+    let notes=JSON.parse(localStorage.getItem('notes')||'[]');
+    function renderNotes(){notesEl.innerHTML=''; if(!notes.length){notesEl.innerHTML='<div class="sub">Hələ not yoxdur.</div>'; return} notes.forEach((n,i)=>{const box=document.createElement('div'); box.className='thumb'; box.style.padding='10px'; box.style.height='auto'; const txt=document.createElement('div'); txt.contentEditable=true; txt.textContent=n; txt.style.minHeight='40px'; const save=document.createElement('button'); save.className='btn'; save.textContent='Yadda saxla'; save.onclick=()=>{notes[i]=txt.textContent; localStorage.setItem('notes',JSON.stringify(notes)); alert('Yadda saxlandı')}; const del=document.createElement('button'); del.className='btn'; del.textContent='Sil'; del.onclick=()=>{notes.splice(i,1); localStorage.setItem('notes',JSON.stringify(notes)); renderNotes();}; const row=document.createElement('div'); row.className='controls'; row.append(save,del); box.append(txt,row); notesEl.append(box);});}
+    if(addNote){addNote.onclick=()=>{notes.unshift('Yeni not...'); localStorage.setItem('notes',JSON.stringify(notes)); renderNotes();}}
+
+    // === Gün sayacı ===
+    function renderDays(){const start=new Date(2025,9,19); const now=new Date(); const days=Math.floor((now-start)/(1000*60*60*24)); document.getElementById('daysWrap').innerHTML=`<div class='thumb' style='padding:10px; text-align:center; font-weight:bold;'>${days} gün birlikdəyik 💞</div>`}
+
+    // === Init ===
+    (async function init(){
+      db=await openDB();
+      await refreshGallery();
+      await initTracks();
+      renderNotes();
+      renderDays();
+    })();
+  </script>
+</body>
+</html>
